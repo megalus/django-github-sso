@@ -1,6 +1,26 @@
 # CHANGELOG
 
 
+## v7.0.0 (2026-12-18)
+
+### Breaking
+
+* feat!: update compatibility matrix and dependency ranges
+
+- Drop support for Django 5.0/5.1 and require Django 5.2+
+- Add support for Python 3.15 with Django 6.1.3+
+- Add bounded version ranges for runtime dependencies
+- Improve validation routines and test coverage
+
+BREAKING CHANGE: Minimum supported Django version is now 5.2 and runtime dependencies have bounded version ranges. ([`ca6e244`](https://github.com/megalus/django-github-sso/commit/ca6e244c1c579a1bcfb6d5986d057c3aefb8dc8c))
+
+### Chores
+
+* chore: Potential fix for code scanning alert no. 2: Workflow does not contain permissions
+
+Co-authored-by: Copilot Autofix powered by AI <62310815+github-advanced-security[bot]@users.noreply.github.com> ([`a6bb82a`](https://github.com/megalus/django-github-sso/commit/a6bb82a826107bb01379fefe6f1058d985b762d0))
+
+
 ## v6.0.1 (2026-12-18)
 
 ### Fixes
