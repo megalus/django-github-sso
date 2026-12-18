@@ -1,6 +1,13 @@
 # CHANGELOG
 
 
+## v6.0.1 (2026-12-18)
+
+### Fixes
+
+* fix: enforce allowable domains and email verification ([`aa31c3c`](https://github.com/megalus/django-github-sso/commit/aa31c3c52ceb91fed5ce00a447878c92b031fc0a))
+
+
 ## v6.0.0 (2026-06-17)
 
 ### Breaking
