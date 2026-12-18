@@ -5,14 +5,14 @@ setup at least one of the available user filters in your `settings.py`. Let's re
 
 ## Available Filters
 
-### Allowable Repositories
+### Needed Repositories
 
-If you want to allow any GitHub users that are members of a specific repository, you can set the `GITHUB_SSO_ALLOWABLE_REPOS`
+If you want to allow any GitHub users that are members of a specific repository, you can set the `GITHUB_SSO_NEEDED_REPOS`
 
 ```python
 # settings.py
 
-GITHUB_SSO_ALLOWABLE_REPOS = ["my-company/my-repo"]
+GITHUB_SSO_NEEDED_REPOS = ["my-company/my-repo"]
 ```
 
 This is the simpler filter, if the user is a member of the repository, it will be allowed to login.
@@ -84,7 +84,7 @@ GITHUB_SSO_CHECK_ONLY_PRIMARY_EMAIL = False
 # and are members of the my-repo repository
 GITHUB_SSO_ALLOWABLE_ORGS = ["my-company"]
 GITHUB_SSO_ALLOWABLE_DOMAINS = ["my-company.com"]
-GITHUB_SSO_ALLOWABLE_REPOS = ["my-company/my-repo"]
+GITHUB_SSO_NEEDED_REPOS = ["my-company/my-repo"]
 ```
 
 ```python

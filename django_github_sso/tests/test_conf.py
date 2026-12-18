@@ -82,3 +82,12 @@ def test_conf_with_multiple_sites(settings, site_objects):
     assert callable(conf.GITHUB_SSO_SESSION_COOKIE_AGE)
     assert conf.GITHUB_SSO_SESSION_COOKIE_AGE(mock_request1) == 3600
     assert conf.GITHUB_SSO_SESSION_COOKIE_AGE(mock_request2) == 7200
+
+
+def test_example_settings_uses_needed_repos_setting():
+    # Arrange
+    from example_github_app import settings as example_settings
+
+    # Assert
+    assert hasattr(example_settings, "GITHUB_SSO_NEEDED_REPOS")
+    assert not hasattr(example_settings, "GITHUB_SSO_ALLOWABLE_REPOS")
