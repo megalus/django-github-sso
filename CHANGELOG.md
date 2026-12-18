@@ -1,6 +1,13 @@
 # CHANGELOG
 
 
+## v7.0.1 (2026-12-18)
+
+### Fixes
+
+* fix: expose needed repos setting in example app ([`2cf72de`](https://github.com/megalus/django-github-sso/commit/2cf72de5330b59f9e988d8a8986d3aff247824e5))
+
+
 ## v7.0.0 (2026-12-18)
 
 ### Breaking
