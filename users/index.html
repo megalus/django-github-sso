@@ -411,10 +411,10 @@
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
-  <a href="#allowable-repositories" class="md-nav__link">
+  <a href="#needed-repositories" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Allowable Repositories
+        Needed Repositories
       
     </span>
   </a>
@@ -929,10 +929,10 @@
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
-  <a href="#allowable-repositories" class="md-nav__link">
+  <a href="#needed-repositories" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Allowable Repositories
+        Needed Repositories
       
     </span>
   </a>
@@ -1073,11 +1073,11 @@
 <p><strong>Django GitHub SSO</strong> can automatically create users from GitHub SSO authentication. To enable this feature, you need to
 setup at least one of the available user filters in your <code>settings.py</code>. Let's review each one of them.</p>
 <h2 id="available-filters">Available Filters<a class="headerlink" href="#available-filters" title="Permanent link">&para;</a></h2>
-<h3 id="allowable-repositories">Allowable Repositories<a class="headerlink" href="#allowable-repositories" title="Permanent link">&para;</a></h3>
-<p>If you want to allow any GitHub users that are members of a specific repository, you can set the <code>GITHUB_SSO_ALLOWABLE_REPOS</code></p>
+<h3 id="needed-repositories">Needed Repositories<a class="headerlink" href="#needed-repositories" title="Permanent link">&para;</a></h3>
+<p>If you want to allow any GitHub users that are members of a specific repository, you can set the <code>GITHUB_SSO_NEEDED_REPOS</code></p>
 <div class="language-python highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="c1"># settings.py</span>
 </span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>
-</span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="n">GITHUB_SSO_ALLOWABLE_REPOS</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"my-company/my-repo"</span><span class="p">]</span>
+</span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="n">GITHUB_SSO_NEEDED_REPOS</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"my-company/my-repo"</span><span class="p">]</span>
 </span></code></pre></div>
 <p>This is the simpler filter, if the user is a member of the repository, it will be allowed to login.</p>
 <div class="admonition tip">
@@ -1130,7 +1130,7 @@ all user emails with the allowable domains, you can set the <code>GITHUB_SSO_CHE
 </span><span id="__span-6-3"><a id="__codelineno-6-3" name="__codelineno-6-3" href="#__codelineno-6-3"></a><span class="c1"># and are members of the my-repo repository</span>
 </span><span id="__span-6-4"><a id="__codelineno-6-4" name="__codelineno-6-4" href="#__codelineno-6-4"></a><span class="n">GITHUB_SSO_ALLOWABLE_ORGS</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"my-company"</span><span class="p">]</span>
 </span><span id="__span-6-5"><a id="__codelineno-6-5" name="__codelineno-6-5" href="#__codelineno-6-5"></a><span class="n">GITHUB_SSO_ALLOWABLE_DOMAINS</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"my-company.com"</span><span class="p">]</span>
-</span><span id="__span-6-6"><a id="__codelineno-6-6" name="__codelineno-6-6" href="#__codelineno-6-6"></a><span class="n">GITHUB_SSO_ALLOWABLE_REPOS</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"my-company/my-repo"</span><span class="p">]</span>
+</span><span id="__span-6-6"><a id="__codelineno-6-6" name="__codelineno-6-6" href="#__codelineno-6-6"></a><span class="n">GITHUB_SSO_NEEDED_REPOS</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"my-company/my-repo"</span><span class="p">]</span>
 </span></code></pre></div>
 <div class="language-python highlight"><pre><span></span><code><span id="__span-7-1"><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a><span class="c1"># Allow only users that are members of the my-company organization</span>
 </span><span id="__span-7-2"><a id="__codelineno-7-2" name="__codelineno-7-2" href="#__codelineno-7-2"></a><span class="c1"># but accept any email domain and outside collaborators</span>
