@@ -1,6 +1,8 @@
 from copy import deepcopy
+from unittest.mock import MagicMock
 
 import pytest
+from github.Organization import Organization
 
 from django_github_sso.main import UserHelper
 from django_github_sso.models import User
@@ -335,3 +337,199 @@ def test_duplicated_emails(github_mock, auth_user_mock, callback_request):
     # Assert
     assert user.id == same_user.id
     assert User.objects.count() == 1
+
+
+def test_username_collision_does_not_link_existing_user(
+    github_mock,
+    auth_user_mock,
+    email_data_mock,
+    callback_request,
+    settings,
+):
+    # Arrange
+    victim = User.objects.create(
+        username="victim",
+        email="victim@corp.example",
+        is_active=True,
+        is_staff=True,
+        is_superuser=True,
+    )
+    settings.GITHUB_SSO_ALLOWABLE_DOMAINS = ["gmail.com"]
+    settings.GITHUB_SSO_UNIQUE_EMAIL = False
+    settings.GITHUB_SSO_AUTO_CREATE_FIRST_SUPERUSER = False
+    auth_user_mock.login = "victim"
+    email_data_mock.email = "attacker@gmail.com"
+    email_data_mock.verified = True
+    helper = UserHelper(github_mock, auth_user_mock, callback_request)
+
+    # Act
+    user = helper.get_or_create_user()
+
+    # Assert
+    assert user.id != victim.id
+    assert user.username == "victim-2"
+    assert user.is_staff is False
+    assert user.is_superuser is False
+    victim.refresh_from_db()
+    assert victim.is_staff is True
+    assert victim.is_superuser is True
+    assert User.objects.count() == 2
+
+
+def test_find_user_does_not_link_by_username_only(
+    github_mock,
+    auth_user_mock,
+    email_data_mock,
+    callback_request,
+    settings,
+):
+    # Arrange
+    User.objects.create(
+        username="victim",
+        email="victim@corp.example",
+        is_active=True,
+        is_staff=True,
+        is_superuser=True,
+    )
+    settings.GITHUB_SSO_UNIQUE_EMAIL = False
+    auth_user_mock.login = "victim"
+    email_data_mock.email = "attacker@gmail.com"
+    email_data_mock.verified = True
+    helper = UserHelper(github_mock, auth_user_mock, callback_request)
+    helper.email_is_valid()
+
+    # Act
+    user = helper.find_user()
+
+    # Assert
+    assert user is None
+
+
+def test_existing_user_linked_by_username_and_verified_email(
+    github_mock,
+    auth_user_mock,
+    email_data_mock,
+    callback_request,
+    settings,
+):
+    # Arrange
+    existing_user = User.objects.create(
+        username="victim",
+        email="peter@dailybugle.info",
+        is_active=True,
+    )
+    settings.GITHUB_SSO_UNIQUE_EMAIL = False
+    settings.GITHUB_SSO_ALWAYS_UPDATE_USER_DATA = False
+    settings.GITHUB_SSO_AUTO_CREATE_FIRST_SUPERUSER = False
+    auth_user_mock.login = "victim"
+    email_data_mock.email = "peter@dailybugle.info"
+    email_data_mock.verified = True
+    helper = UserHelper(github_mock, auth_user_mock, callback_request)
+
+    # Act
+    user = helper.get_or_create_user()
+
+    # Assert
+    assert user.id == existing_user.id
+    assert User.objects.count() == 1
+
+
+def test_linked_user_is_matched_by_github_id(
+    github_mock,
+    auth_user_mock,
+    email_data_mock,
+    callback_request,
+    settings,
+):
+    # Arrange
+    settings.GITHUB_SSO_UNIQUE_EMAIL = False
+    settings.GITHUB_SSO_ALWAYS_UPDATE_USER_DATA = False
+    helper = UserHelper(github_mock, auth_user_mock, callback_request)
+    original_user = helper.get_or_create_user()
+    renamed_user = deepcopy(auth_user_mock)
+    renamed_user.login = "renamed-user"
+    renamed_user.name = "Renamed User"
+    renamed_email = deepcopy(email_data_mock)
+    renamed_email.primary = True
+    renamed_email.email = "renamed@other.example"
+    renamed_email.verified = True
+    renamed_user.get_emails.return_value = [renamed_email]
+    renamed_helper = UserHelper(github_mock, renamed_user, callback_request)
+
+    # Act
+    user = renamed_helper.find_user()
+
+    # Assert
+    assert user is not None
+    assert user.id == original_user.id
+
+
+def test_reused_github_username_does_not_link_existing_user(
+    github_mock,
+    auth_user_mock,
+    email_data_mock,
+    callback_request,
+    settings,
+):
+    # Arrange
+    settings.GITHUB_SSO_UNIQUE_EMAIL = False
+    settings.GITHUB_SSO_ALWAYS_UPDATE_USER_DATA = False
+    helper = UserHelper(github_mock, auth_user_mock, callback_request)
+    original_user = helper.get_or_create_user()
+    attacker = deepcopy(auth_user_mock)
+    attacker.id = 99999
+    attacker.login = "spiderman"
+    attacker_email = deepcopy(email_data_mock)
+    attacker_email.primary = True
+    attacker_email.email = "attacker@gmail.com"
+    attacker_email.verified = True
+    attacker.get_emails.return_value = [attacker_email]
+    attacker_helper = UserHelper(github_mock, attacker, callback_request)
+    attacker_helper.email_is_valid()
+
+    # Act
+    found_user = attacker_helper.find_user()
+    attacker_user = attacker_helper.get_or_create_user()
+
+    # Assert
+    assert found_user is None
+    assert attacker_user.id != original_user.id
+    assert User.objects.count() == 2
+
+
+@pytest.mark.parametrize(
+    "allowable_orgs, member_orgs, expected",
+    [
+        (["org1"], ["org1"], True),
+        (["org1", "org2"], ["org1"], False),
+        (["org1", "org2"], ["org1", "org2"], True),
+    ],
+)
+def test_user_is_valid_requires_all_allowable_orgs(
+    allowable_orgs,
+    member_orgs,
+    expected,
+    github_mock,
+    auth_user_mock,
+    member_data_mock,
+    callback_request,
+    settings,
+):
+    # Arrange
+    orgs = []
+    for org_name in member_orgs:
+        org = MagicMock(Organization)
+        org.name = org_name
+        org.get_members.return_value = [member_data_mock]
+        orgs.append(org)
+    auth_user_mock.get_orgs.return_value = orgs
+    settings.GITHUB_SSO_ALLOWABLE_ORGS = allowable_orgs
+    settings.GITHUB_SSO_NEEDED_REPOS = []
+    settings.GITHUB_SSO_ACCEPT_OUTSIDE_COLLABORATORS = False
+    helper = UserHelper(github_mock, auth_user_mock, callback_request)
+
+    # Act
+    result, _ = helper.user_is_valid()
+
+    # Assert
+    assert result is expected

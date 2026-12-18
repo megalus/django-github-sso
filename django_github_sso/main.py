@@ -6,7 +6,7 @@ from django.contrib import messages
 from django.contrib.auth import get_user_model
 from django.contrib.auth.models import User
 from django.contrib.sites.shortcuts import get_current_site
-from django.db.models import Field, Q
+from django.db.models import Field
 from django.http import HttpRequest
 from django.urls import reverse
 from django.utils.translation import gettext_lazy as _
@@ -16,6 +16,7 @@ from loguru import logger
 from requests_oauthlib import OAuth2Session
 
 from django_github_sso import conf
+from django_github_sso.helpers import normalize_redirect_path
 from django_github_sso.models import GitHubSSOUser
 
 
@@ -121,17 +122,24 @@ class GithubAuth:
         if not conf.GITHUB_SSO_ENABLED:
             response = False, "GitHub SSO not enabled."
         else:
-            admin_route = conf.SSO_ADMIN_ROUTE
-            if callable(admin_route):
-                admin_route = admin_route(self.request)
+            normalized_next_url = normalize_redirect_path(next_url)
+            if not normalized_next_url:
+                response = False, "Invalid redirect URL."
+            else:
+                admin_route = conf.SSO_ADMIN_ROUTE
+                if callable(admin_route):
+                    admin_route = admin_route(self.request)
+                admin_route_path = reverse(admin_route)
+                admin_prefix = normalize_redirect_path(admin_route_path) or admin_route_path
+                is_admin_next = normalized_next_url.startswith(admin_prefix)
 
-            admin_enabled = self.get_sso_value("admin_enabled")
-            if admin_enabled is False and next_url.startswith(reverse(admin_route)):
-                response = False, "GitHub SSO not enabled for Admin."
+                admin_enabled = self.get_sso_value("admin_enabled")
+                if admin_enabled is False and is_admin_next:
+                    response = False, "GitHub SSO not enabled for Admin."
 
-            pages_enabled = self.get_sso_value("pages_enabled")
-            if pages_enabled is False and not next_url.startswith(reverse(admin_route)):
-                response = False, "GitHub SSO not enabled for Pages."
+                pages_enabled = self.get_sso_value("pages_enabled")
+                if pages_enabled is False and not is_admin_next:
+                    response = False, "GitHub SSO not enabled for Pages."
 
         if response[1]:
             logger.debug(f"SSO Enable Check failed: {response[1]}")
@@ -191,6 +199,40 @@ class UserHelper:
     def username_field(self) -> Field:
         return self.user_model._meta.get_field(self.user_model.USERNAME_FIELD)
 
+    def get_linked_user(self) -> User | None:
+        github_id = str(self.get_user_id())
+        return self.user_model.objects.filter(githubssouser__github_id=github_id).first()
+
+    def get_user_by_verified_email(self) -> User | None:
+        query = self.user_model.objects.filter(
+            **{f"{self.email_field_name}__iexact": self.get_user_email()}
+        )
+        return query.get() if query.exists() else None
+
+    def get_user_by_username_and_email(self, username: str) -> User | None:
+        query = self.user_model.objects.filter(
+            **{
+                f"{self.username_field.attname}__iexact": username,
+                f"{self.email_field_name}__iexact": self.get_user_email(),
+            }
+        )
+        return query.get() if query.exists() else None
+
+    def get_available_username(self, username: str) -> str:
+        candidate = username
+        suffix = 1
+        max_length = getattr(self.username_field, "max_length", None)
+        while self.user_model.objects.filter(
+            **{f"{self.username_field.attname}__iexact": candidate}
+        ).exists():
+            suffix += 1
+            suffix_str = f"-{suffix}"
+            base = (
+                username[: max(0, max_length - len(suffix_str))] if max_length else username
+            )
+            candidate = f"{base}{suffix_str}"
+        return candidate
+
     def email_is_valid(self) -> tuple[bool, str]:
         auth = GithubAuth(self.request)
         message = ""
@@ -249,29 +291,33 @@ class UserHelper:
         auth = GithubAuth(self.request)
         message = ""
         org_found = None
+        missing_org = None
         user_orgs = self.get_user_orgs()
         allowable_orgs = auth.get_sso_value("allowable_orgs")
         valid_org = not allowable_orgs
         accept_outside_collaborators = auth.get_sso_value("accept_outside_collaborators")
         for allowable_org in allowable_orgs:
+            org_is_valid = False
             for user_org in user_orgs:
                 if allowable_org.lower() == user_org.name.lower():
                     org_found = user_org.name
                     if not accept_outside_collaborators:
-                        org_members = user_org.get_members()
-                        for org_member in org_members:
+                        for org_member in user_org.get_members():
                             if org_member.login == self.user.login:
-                                valid_org = True
+                                org_is_valid = True
                                 break
                     else:
-                        valid_org = True
-                        break
+                        org_is_valid = True
+                    break
+            if not org_is_valid:
+                missing_org = allowable_org
+                valid_org = False
+                break
+            valid_org = True
 
         if not valid_org:
-            message = (
-                f"User {self.user.login} is not member "
-                f"in {org_found if org_found else 'any allowable orgs'}."
-            )
+            not_member_org = missing_org if org_found else "any allowable orgs"
+            message = f"User {self.user.login} is not member in {not_member_org}."
             logger.warning(message)
             return False, message
 
@@ -302,14 +348,19 @@ class UserHelper:
         self.email_is_valid()
 
         use_full_args = auth.get_sso_value("pre_create_user_return_full_args")
+        resolved_username = None
 
         if use_full_args and extra_users_args:
             user, created = self.user_model.objects.get_or_create(**extra_users_args)
         else:
             user_defaults = extra_users_args or {}
+            linked_user = self.get_linked_user()
 
             unique_email = auth.get_sso_value("unique_email")
-            if unique_email:
+            if linked_user is not None:
+                user = linked_user
+                created = False
+            elif unique_email:
                 if self.username_field.name not in user_defaults:
                     user_defaults[self.username_field.name] = self.get_user_email()
                 user, created = self.user_model.objects.get_or_create(
@@ -319,16 +370,19 @@ class UserHelper:
                     },
                 )
             else:
-                query = self.user_model.objects.filter(
-                    githubssouser__user_name__iexact=self.get_user_login()
+                username = user_defaults.pop(
+                    self.username_field.name, self.get_user_login()
                 )
-                if query.exists():
-                    user = query.get()
+                linked_user = self.get_user_by_username_and_email(username)
+                if linked_user is not None:
+                    user = linked_user
                     created = False
                 else:
-                    username = user_defaults.pop(
-                        self.username_field.name, self.get_user_login()
-                    )
+                    if self.user_model.objects.filter(
+                        **{f"{self.username_field.attname}__iexact": username}
+                    ).exists():
+                        username = self.get_available_username(username)
+                        resolved_username = username
                     create_query = {
                         f"{self.username_field.attname}__iexact": username,
                         "defaults": user_defaults,
@@ -338,6 +392,8 @@ class UserHelper:
                     user, created = self.user_model.objects.get_or_create(**create_query)
         self.check_first_super_user(user)
         self.check_for_update(created, user)
+        if created and resolved_username is not None:
+            setattr(user, self.username_field.name, resolved_username)
         if self.user_changed:
             user.save()
 
@@ -412,20 +468,12 @@ class UserHelper:
             user.is_staff = True
 
     def find_user(self):
+        linked_user = self.get_linked_user()
+        if linked_user is not None:
+            return linked_user
+
         auth = GithubAuth(self.request)
-        user_model = get_user_model()
         unique_email = auth.get_sso_value("unique_email")
         if unique_email:
-            query = user_model.objects.filter(
-                **{f"{self.email_field_name}__iexact": self.get_user_email()}
-            )
-        else:
-            username_query = {
-                f"{self.username_field.attname}__iexact": self.get_user_login()
-            }
-            query = user_model.objects.filter(
-                Q(githubssouser__user_name__iexact=self.get_user_login())
-                | Q(**username_query)
-            )
-
-        return query.get() if query.exists() else None
+            return self.get_user_by_verified_email()
+        return self.get_user_by_username_and_email(self.get_user_login())

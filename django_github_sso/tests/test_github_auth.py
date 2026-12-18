@@ -77,3 +77,52 @@ def test_get_redirect_uri_from_multiple_reverse_proxies(rf, query_string, monkey
         github.get_redirect_uri()
         == f"{expected_scheme}://{current_site_domain}/github_sso/callback/"
     )
+
+
+@pytest.mark.parametrize(
+    "admin_enabled, pages_enabled, next_url, expected",
+    [
+        (True, False, "/admin/", True),
+        (True, False, "/secret/", False),
+        (True, False, "/admin/../secret/", False),
+        (True, False, "/admin/%2e%2e/secret/", False),
+        (False, True, "/secret/", True),
+        (False, True, "/admin/", False),
+        (False, True, "/secret/../admin/", False),
+        (False, True, "/secret/%2e%2e/admin/", False),
+    ],
+)
+def test_check_enabled_uses_normalized_path(
+    callback_request,
+    settings,
+    admin_enabled,
+    pages_enabled,
+    next_url,
+    expected,
+):
+    # Arrange
+    settings.GITHUB_SSO_ENABLED = True
+    settings.GITHUB_SSO_ADMIN_ENABLED = admin_enabled
+    settings.GITHUB_SSO_PAGES_ENABLED = pages_enabled
+    github = GithubAuth(callback_request)
+
+    # Act
+    result, _ = github.check_enabled(next_url)
+
+    # Assert
+    assert result is expected
+
+
+def test_check_enabled_rejects_unsafe_next(callback_request, settings):
+    # Arrange
+    settings.GITHUB_SSO_ENABLED = True
+    settings.GITHUB_SSO_ADMIN_ENABLED = None
+    settings.GITHUB_SSO_PAGES_ENABLED = None
+    github = GithubAuth(callback_request)
+
+    # Act
+    result, message = github.check_enabled("//evil.example/secret/")
+
+    # Assert
+    assert result is False
+    assert message == "Invalid redirect URL."

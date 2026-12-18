@@ -28,7 +28,8 @@ pip install django-github-sso
 ```
 
 !!! info "Currently this project supports:"
-    * Python 3.11, 3.12, 3.13 and 3.14
-    * Django 5.0, 5.1, 5.2 and 6.0
+    * Python 3.11, 3.12, 3.13, 3.14 and 3.15
+    * Django 5.2, 6.0 and 6.1
 
+    Python 3.15 requires Django 6.1.3 or newer.
     Older python/django versions are not supported.

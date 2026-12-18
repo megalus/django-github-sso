@@ -48,7 +48,7 @@ Full documentation is available at: [https://megalus.github.io/django-github-sso
 ### Requirements
 
 - Python 3.11+
-- Django 5.0+
+- Django 5.2+
 - A GitHub account or organization
 
 ### Installation
@@ -58,9 +58,10 @@ $ pip install django-github-sso
 ```
 
 > **Compatibility**
-> - Python 3.11, 3.12, 3.13
-> - Django 4.2, 5.0, 5.1, 5.2
+> - Python 3.11, 3.12, 3.13, 3.14 and 3.15
+> - Django 5.2, 6.0 and 6.1
 >
+> Python 3.15 requires Django 6.1.3 or newer.
 > Older python/django versions are not supported.
 
 ### Quick Configuration

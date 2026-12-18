@@ -1,5 +1,4 @@
 import importlib
-from urllib.parse import urlparse
 
 from django.contrib.auth import login
 from django.http import HttpRequest, HttpResponseRedirect
@@ -9,6 +8,7 @@ from django.views.decorators.http import require_http_methods
 from github import Auth, Github
 from loguru import logger
 
+from django_github_sso.helpers import get_next_path, normalize_redirect_path
 from django_github_sso.main import GithubAuth, UserHelper
 from django_github_sso.utils import send_message
 
@@ -18,16 +18,10 @@ def start_login(request: HttpRequest) -> HttpResponseRedirect:
     github_auth = GithubAuth(request)
     # Get the next url
     next_param = request.GET.get(key="next")
-    if next_param:
-        clean_param = (
-            next_param
-            if next_param.startswith("http") or next_param.startswith("/")
-            else f"//{next_param}"
-        )
-    else:
+    next_path = get_next_path(next_param) if next_param else ""
+    if not next_path:
         next_url = github_auth.get_sso_value("next_url")
-        clean_param = reverse(next_url)
-    next_path = urlparse(clean_param).path
+        next_path = normalize_redirect_path(reverse(next_url)) or "/"
 
     auth_url, state = github_auth.get_auth_info()
 
@@ -55,7 +49,9 @@ def callback(request: HttpRequest) -> HttpResponseRedirect:
 
     next_url_from_session = request.session.get("sso_next_url")
     next_url_from_conf = reverse(github.get_sso_value("next_url"))
-    next_url = next_url_from_session if next_url_from_session else next_url_from_conf
+    next_url = normalize_redirect_path(next_url_from_session or "")
+    if not next_url:
+        next_url = normalize_redirect_path(next_url_from_conf) or "/"
     logger.debug(f"Next URL after login: {next_url}")
 
     # Check if GitHub SSO is enabled

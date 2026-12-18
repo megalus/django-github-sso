@@ -1,6 +1,8 @@
 import pytest
+from django.contrib.auth.models import User
 
 from django_github_sso.main import UserHelper
+from django_github_sso.models import GitHubSSOUser
 
 pytestmark = pytest.mark.django_db(transaction=True)
 
@@ -32,3 +34,18 @@ def test_user_with_custom_field_names(
     # Assert
     assert user.user_name == "spiderman"
     assert user.mail == "peter@dailybugle.info"
+
+
+def test_picture_escapes_url():
+    # Arrange
+    sso_user = GitHubSSOUser(
+        user=User(username="spiderman"),
+        picture_url='x" onerror="alert(1)',
+    )
+
+    # Act
+    html = sso_user.picture
+
+    # Assert
+    assert 'onerror="alert(1)"' not in html
+    assert "&quot; onerror=&quot;alert(1)" in html
