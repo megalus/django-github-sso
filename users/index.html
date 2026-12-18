@@ -21,7 +21,7 @@
       
       
       <link rel="icon" href="../assets/images/favicon.png">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.6">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
     
     
       
@@ -29,10 +29,10 @@
       
     
     
-      <link rel="stylesheet" href="../assets/stylesheets/main.484c7ddc.min.css">
+      <link rel="stylesheet" href="../assets/stylesheets/main.57a0d79d.min.css">
       
         
-        <link rel="stylesheet" href="../assets/stylesheets/palette.ab4e12ef.min.css">
+        <link rel="stylesheet" href="../assets/stylesheets/palette.fb2fffe2.min.css">
       
       
 
@@ -51,7 +51,7 @@
       
     
     
-    <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
     
       
 
@@ -1077,7 +1077,7 @@ setup at least one of the available user filters in your <code>settings.py</code
 <p>If you want to allow any GitHub users that are members of a specific repository, you can set the <code>GITHUB_SSO_ALLOWABLE_REPOS</code></p>
 <div class="language-python highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="c1"># settings.py</span>
 </span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>
-</span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="n">GITHUB_SSO_ALLOWABLE_REPOS</span> <span class="o">=</span> <span class="p">[</span><span class="s2">&quot;my-company/my-repo&quot;</span><span class="p">]</span>
+</span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="n">GITHUB_SSO_ALLOWABLE_REPOS</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"my-company/my-repo"</span><span class="p">]</span>
 </span></code></pre></div>
 <p>This is the simpler filter, if the user is a member of the repository, it will be allowed to login.</p>
 <div class="admonition tip">
@@ -1088,26 +1088,26 @@ setup at least one of the available user filters in your <code>settings.py</code
 <p>If you want to allow any GitHub users that are members of a specific organization, you can set the <code>GITHUB_SSO_ALLOWABLE_ORGS</code></p>
 <div class="language-python highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="c1"># settings.py</span>
 </span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>
-</span><span id="__span-1-3"><a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a><span class="n">GITHUB_SSO_ALLOWABLE_ORGS</span> <span class="o">=</span> <span class="p">[</span><span class="s2">&quot;my-company&quot;</span><span class="p">]</span>
+</span><span id="__span-1-3"><a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a><span class="n">GITHUB_SSO_ALLOWABLE_ORGS</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"my-company"</span><span class="p">]</span>
 </span></code></pre></div>
 <p>User must be member, not outside collaborator, for each org listed. To allow outside collaborators, you can set the
 <code>GITHUB_SSO_ALLOW_OUTSIDE_COLLABORATORS</code> setting to <code>True</code>:</p>
 <div class="language-python highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="c1"># settings.py</span>
 </span><span id="__span-2-2"><a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a>
-</span><span id="__span-2-3"><a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a><span class="n">GITHUB_SSO_ALLOWABLE_ORGS</span> <span class="o">=</span> <span class="p">[</span><span class="s2">&quot;my-company&quot;</span><span class="p">]</span>
+</span><span id="__span-2-3"><a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a><span class="n">GITHUB_SSO_ALLOWABLE_ORGS</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"my-company"</span><span class="p">]</span>
 </span><span id="__span-2-4"><a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a><span class="n">GITHUB_SSO_ALLOW_OUTSIDE_COLLABORATORS</span> <span class="o">=</span> <span class="kc">True</span>
 </span></code></pre></div>
 <h3 id="allowable-domains-for-emails">Allowable Domains for Emails<a class="headerlink" href="#allowable-domains-for-emails" title="Permanent link">&para;</a></h3>
 <p>If you want to allow any GitHub users with a specific email domain, you can set the <code>GITHUB_SSO_ALLOWABLE_DOMAINS</code> setting:</p>
 <div class="language-python highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="c1"># settings.py</span>
-</span><span id="__span-3-2"><a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a><span class="n">GITHUB_SSO_ALLOWABLE_DOMAINS</span> <span class="o">=</span> <span class="p">[</span><span class="s2">&quot;my-company.com&quot;</span><span class="p">]</span>
+</span><span id="__span-3-2"><a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a><span class="n">GITHUB_SSO_ALLOWABLE_DOMAINS</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"my-company.com"</span><span class="p">]</span>
 </span></code></pre></div>
 <p>In this example, any users with a <code>my-company.com</code> primary email will be allowed to login. On GitHub, a user can have multiple
 emails, but only one of them is the primary email. This is the email that will be used for the filter. If you want to check
 all user emails with the allowable domains, you can set the <code>GITHUB_SSO_CHECK_ONLY_PRIMARY_EMAIL</code> setting to <code>False</code>:</p>
 <div class="language-python highlight"><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="c1"># settings.py</span>
 </span><span id="__span-4-2"><a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a>
-</span><span id="__span-4-3"><a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a><span class="n">GITHUB_SSO_ALLOWABLE_DOMAINS</span> <span class="o">=</span> <span class="p">[</span><span class="s2">&quot;my-company.com&quot;</span><span class="p">]</span>
+</span><span id="__span-4-3"><a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a><span class="n">GITHUB_SSO_ALLOWABLE_DOMAINS</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"my-company.com"</span><span class="p">]</span>
 </span><span id="__span-4-4"><a id="__codelineno-4-4" name="__codelineno-4-4" href="#__codelineno-4-4"></a><span class="n">GITHUB_SSO_CHECK_ONLY_PRIMARY_EMAIL</span> <span class="o">=</span> <span class="kc">False</span>
 </span></code></pre></div>
 <div class="admonition important">
@@ -1122,19 +1122,19 @@ all user emails with the allowable domains, you can set the <code>GITHUB_SSO_CHE
 <div class="language-python highlight"><pre><span></span><code><span id="__span-5-1"><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="c1"># settings.py</span>
 </span><span id="__span-5-2"><a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a>
 </span><span id="__span-5-3"><a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a><span class="c1"># Allow only users that have a verified email with the my-company.com domain</span>
-</span><span id="__span-5-4"><a id="__codelineno-5-4" name="__codelineno-5-4" href="#__codelineno-5-4"></a><span class="n">GITHUB_SSO_ALLOWABLE_DOMAINS</span> <span class="o">=</span> <span class="p">[</span><span class="s2">&quot;my-company.com&quot;</span><span class="p">]</span>
+</span><span id="__span-5-4"><a id="__codelineno-5-4" name="__codelineno-5-4" href="#__codelineno-5-4"></a><span class="n">GITHUB_SSO_ALLOWABLE_DOMAINS</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"my-company.com"</span><span class="p">]</span>
 </span><span id="__span-5-5"><a id="__codelineno-5-5" name="__codelineno-5-5" href="#__codelineno-5-5"></a><span class="n">GITHUB_SSO_CHECK_ONLY_PRIMARY_EMAIL</span> <span class="o">=</span> <span class="kc">False</span>
 </span></code></pre></div>
 <div class="language-python highlight"><pre><span></span><code><span id="__span-6-1"><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a><span class="c1"># Allow only users that are members of the my-company organization</span>
 </span><span id="__span-6-2"><a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a><span class="c1"># and have a primary email with the my-company.com domain</span>
 </span><span id="__span-6-3"><a id="__codelineno-6-3" name="__codelineno-6-3" href="#__codelineno-6-3"></a><span class="c1"># and are members of the my-repo repository</span>
-</span><span id="__span-6-4"><a id="__codelineno-6-4" name="__codelineno-6-4" href="#__codelineno-6-4"></a><span class="n">GITHUB_SSO_ALLOWABLE_ORGS</span> <span class="o">=</span> <span class="p">[</span><span class="s2">&quot;my-company&quot;</span><span class="p">]</span>
-</span><span id="__span-6-5"><a id="__codelineno-6-5" name="__codelineno-6-5" href="#__codelineno-6-5"></a><span class="n">GITHUB_SSO_ALLOWABLE_DOMAINS</span> <span class="o">=</span> <span class="p">[</span><span class="s2">&quot;my-company.com&quot;</span><span class="p">]</span>
-</span><span id="__span-6-6"><a id="__codelineno-6-6" name="__codelineno-6-6" href="#__codelineno-6-6"></a><span class="n">GITHUB_SSO_ALLOWABLE_REPOS</span> <span class="o">=</span> <span class="p">[</span><span class="s2">&quot;my-company/my-repo&quot;</span><span class="p">]</span>
+</span><span id="__span-6-4"><a id="__codelineno-6-4" name="__codelineno-6-4" href="#__codelineno-6-4"></a><span class="n">GITHUB_SSO_ALLOWABLE_ORGS</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"my-company"</span><span class="p">]</span>
+</span><span id="__span-6-5"><a id="__codelineno-6-5" name="__codelineno-6-5" href="#__codelineno-6-5"></a><span class="n">GITHUB_SSO_ALLOWABLE_DOMAINS</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"my-company.com"</span><span class="p">]</span>
+</span><span id="__span-6-6"><a id="__codelineno-6-6" name="__codelineno-6-6" href="#__codelineno-6-6"></a><span class="n">GITHUB_SSO_ALLOWABLE_REPOS</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"my-company/my-repo"</span><span class="p">]</span>
 </span></code></pre></div>
 <div class="language-python highlight"><pre><span></span><code><span id="__span-7-1"><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a><span class="c1"># Allow only users that are members of the my-company organization</span>
 </span><span id="__span-7-2"><a id="__codelineno-7-2" name="__codelineno-7-2" href="#__codelineno-7-2"></a><span class="c1"># but accept any email domain and outside collaborators</span>
-</span><span id="__span-7-3"><a id="__codelineno-7-3" name="__codelineno-7-3" href="#__codelineno-7-3"></a><span class="n">GITHUB_SSO_ALLOWABLE_ORGS</span> <span class="o">=</span> <span class="p">[</span><span class="s2">&quot;my-company&quot;</span><span class="p">]</span>
+</span><span id="__span-7-3"><a id="__codelineno-7-3" name="__codelineno-7-3" href="#__codelineno-7-3"></a><span class="n">GITHUB_SSO_ALLOWABLE_ORGS</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"my-company"</span><span class="p">]</span>
 </span><span id="__span-7-4"><a id="__codelineno-7-4" name="__codelineno-7-4" href="#__codelineno-7-4"></a><span class="n">GITHUB_SSO_ALLOW_OUTSIDE_COLLABORATORS</span> <span class="o">=</span> <span class="kc">True</span>
 </span></code></pre></div>
 <div class="admonition warning">
@@ -1156,10 +1156,10 @@ all user emails with the allowable domains, you can set the <code>GITHUB_SSO_CHE
 <p>If you are using the auto-create users feature, you can give permissions to the users that are created automatically. To do
 this, you can set the following options in your <code>settings.py</code>:</p>
 <div class="language-python highlight"><pre><span></span><code><span id="__span-10-1"><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a><span class="c1"># List of emails or github user_names that will be created as staff</span>
-</span><span id="__span-10-2"><a id="__codelineno-10-2" name="__codelineno-10-2" href="#__codelineno-10-2"></a><span class="n">GITHUB_SSO_STAFF_LIST</span> <span class="o">=</span> <span class="p">[</span><span class="s2">&quot;my-email@my-company.com&quot;</span><span class="p">,</span> <span class="s2">&quot;my-user-name&quot;</span><span class="p">]</span>
+</span><span id="__span-10-2"><a id="__codelineno-10-2" name="__codelineno-10-2" href="#__codelineno-10-2"></a><span class="n">GITHUB_SSO_STAFF_LIST</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"my-email@my-company.com"</span><span class="p">,</span> <span class="s2">"my-user-name"</span><span class="p">]</span>
 </span><span id="__span-10-3"><a id="__codelineno-10-3" name="__codelineno-10-3" href="#__codelineno-10-3"></a>
 </span><span id="__span-10-4"><a id="__codelineno-10-4" name="__codelineno-10-4" href="#__codelineno-10-4"></a><span class="c1"># List of emails or github user_names that will be created as superuser</span>
-</span><span id="__span-10-5"><a id="__codelineno-10-5" name="__codelineno-10-5" href="#__codelineno-10-5"></a><span class="n">GITHUB_SSO_SUPERUSER_LIST</span> <span class="o">=</span> <span class="p">[</span><span class="s2">&quot;another-email@my-company.com&quot;</span> <span class="s2">&quot;another-user-name&quot;</span><span class="p">]</span>
+</span><span id="__span-10-5"><a id="__codelineno-10-5" name="__codelineno-10-5" href="#__codelineno-10-5"></a><span class="n">GITHUB_SSO_SUPERUSER_LIST</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"another-email@my-company.com"</span> <span class="s2">"another-user-name"</span><span class="p">]</span>
 </span><span id="__span-10-6"><a id="__codelineno-10-6" name="__codelineno-10-6" href="#__codelineno-10-6"></a>
 </span><span id="__span-10-7"><a id="__codelineno-10-7" name="__codelineno-10-7" href="#__codelineno-10-7"></a><span class="c1"># If True, the first user that checks in will be created as superuser</span>
 </span><span id="__span-10-8"><a id="__codelineno-10-8" name="__codelineno-10-8" href="#__codelineno-10-8"></a><span class="c1"># if no superuser exists in the database at all</span>
@@ -1171,15 +1171,15 @@ this, you can set the following options in your <code>settings.py</code>:</p>
 and  <code>GITHUB_SSO_ALLOWABLE_DOMAINS</code> is <code>True</code> the first valid email will be used.</p>
 </div>
 <p>For staff user creation <em>only</em>, you can add all users using "*" as the value:</p>
-<div class="language-python highlight"><pre><span></span><code><span id="__span-11-1"><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a><span class="c1"># Use &quot;*&quot; to add all users as staff</span>
-</span><span id="__span-11-2"><a id="__codelineno-11-2" name="__codelineno-11-2" href="#__codelineno-11-2"></a><span class="n">GITHUB_SSO_STAFF_LIST</span> <span class="o">=</span> <span class="p">[</span><span class="s2">&quot;*&quot;</span><span class="p">]</span>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-11-1"><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a><span class="c1"># Use "*" to add all users as staff</span>
+</span><span id="__span-11-2"><a id="__codelineno-11-2" name="__codelineno-11-2" href="#__codelineno-11-2"></a><span class="n">GITHUB_SSO_STAFF_LIST</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"*"</span><span class="p">]</span>
 </span></code></pre></div>
 <h2 id="fine-tuning-validation-before-user-validation">Fine-tuning validation before user validation<a class="headerlink" href="#fine-tuning-validation-before-user-validation" title="Permanent link">&para;</a></h2>
 <p>If you need to do some custom validation <em>before</em> user is validated, you can set the
 <code>GITHUB_SSO_PRE_VALIDATE_CALLBACK</code> setting to import a custom function that will be called before the user is created.
 This function will receive two arguments: the <code>github_user</code> instance from GitHub package and <code>request</code> objects.</p>
 <div class="language-python highlight"><pre><span></span><code><span id="__span-12-1"><a id="__codelineno-12-1" name="__codelineno-12-1" href="#__codelineno-12-1"></a><span class="c1"># myapp/hooks.py</span>
-</span><span id="__span-12-2"><a id="__codelineno-12-2" name="__codelineno-12-2" href="#__codelineno-12-2"></a><span class="k">def</span> <span class="nf">pre_validate_user</span><span class="p">(</span><span class="n">github_user</span><span class="p">,</span> <span class="n">request</span><span class="p">):</span>
+</span><span id="__span-12-2"><a id="__codelineno-12-2" name="__codelineno-12-2" href="#__codelineno-12-2"></a><span class="k">def</span><span class="w"> </span><span class="nf">pre_validate_user</span><span class="p">(</span><span class="n">github_user</span><span class="p">,</span> <span class="n">request</span><span class="p">):</span>
 </span><span id="__span-12-3"><a id="__codelineno-12-3" name="__codelineno-12-3" href="#__codelineno-12-3"></a>    <span class="c1"># Check some info from GitHub user and/or request</span>
 </span><span id="__span-12-4"><a id="__codelineno-12-4" name="__codelineno-12-4" href="#__codelineno-12-4"></a>    <span class="k">return</span> <span class="kc">True</span>  <span class="c1"># The user can be created</span>
 </span></code></pre></div>
@@ -1197,12 +1197,12 @@ here or change default values for some fields, like <code>username</code>.</p>
 <p>You can't change the fields: <code>first_name</code>, <code>last_name</code>, <code>email</code> and <code>password</code> using this callback. These fields are
 always passed to <code>User.objects.get_or_create()</code> with the values from Graph API and the password is always unusable.</p>
 </div>
-<div class="language-python highlight"><pre><span></span><code><span id="__span-13-1"><a id="__codelineno-13-1" name="__codelineno-13-1" href="#__codelineno-13-1"></a><span class="kn">import</span> <span class="nn">arrow</span>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-13-1"><a id="__codelineno-13-1" name="__codelineno-13-1" href="#__codelineno-13-1"></a><span class="kn">import</span><span class="w"> </span><span class="nn">arrow</span>
 </span><span id="__span-13-2"><a id="__codelineno-13-2" name="__codelineno-13-2" href="#__codelineno-13-2"></a>
-</span><span id="__span-13-3"><a id="__codelineno-13-3" name="__codelineno-13-3" href="#__codelineno-13-3"></a><span class="k">def</span> <span class="nf">pre_create_callback</span><span class="p">(</span>
+</span><span id="__span-13-3"><a id="__codelineno-13-3" name="__codelineno-13-3" href="#__codelineno-13-3"></a><span class="k">def</span><span class="w"> </span><span class="nf">pre_create_callback</span><span class="p">(</span>
 </span><span id="__span-13-4"><a id="__codelineno-13-4" name="__codelineno-13-4" href="#__codelineno-13-4"></a>    <span class="n">github_user</span><span class="p">:</span> <span class="n">NamedUser</span> <span class="o">|</span> <span class="n">AuthenticatedUser</span><span class="p">,</span> <span class="n">request</span><span class="p">:</span> <span class="n">HttpRequest</span>
 </span><span id="__span-13-5"><a id="__codelineno-13-5" name="__codelineno-13-5" href="#__codelineno-13-5"></a><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">dict</span> <span class="o">|</span> <span class="kc">None</span><span class="p">:</span>
-</span><span id="__span-13-6"><a id="__codelineno-13-6" name="__codelineno-13-6" href="#__codelineno-13-6"></a><span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
+</span><span id="__span-13-6"><a id="__codelineno-13-6" name="__codelineno-13-6" href="#__codelineno-13-6"></a><span class="w">    </span><span class="sd">"""</span>
 </span><span id="__span-13-7"><a id="__codelineno-13-7" name="__codelineno-13-7" href="#__codelineno-13-7"></a><span class="sd">    Callback function called before user is created.</span>
 </span><span id="__span-13-8"><a id="__codelineno-13-8" name="__codelineno-13-8" href="#__codelineno-13-8"></a>
 </span><span id="__span-13-9"><a id="__codelineno-13-9" name="__codelineno-13-9" href="#__codelineno-13-9"></a><span class="sd">    params:</span>
@@ -1211,10 +1211,10 @@ always passed to <code>User.objects.get_or_create()</code> with the values from 
 </span><span id="__span-13-12"><a id="__codelineno-13-12" name="__codelineno-13-12" href="#__codelineno-13-12"></a>
 </span><span id="__span-13-13"><a id="__codelineno-13-13" name="__codelineno-13-13" href="#__codelineno-13-13"></a><span class="sd">    return: dict content to be passed</span>
 </span><span id="__span-13-14"><a id="__codelineno-13-14" name="__codelineno-13-14" href="#__codelineno-13-14"></a><span class="sd">            to User.objects.create() as `defaults` argument.</span>
-</span><span id="__span-13-15"><a id="__codelineno-13-15" name="__codelineno-13-15" href="#__codelineno-13-15"></a><span class="sd">    &quot;&quot;&quot;</span>
+</span><span id="__span-13-15"><a id="__codelineno-13-15" name="__codelineno-13-15" href="#__codelineno-13-15"></a><span class="sd">    """</span>
 </span><span id="__span-13-16"><a id="__codelineno-13-16" name="__codelineno-13-16" href="#__codelineno-13-16"></a>
 </span><span id="__span-13-17"><a id="__codelineno-13-17" name="__codelineno-13-17" href="#__codelineno-13-17"></a>    <span class="k">return</span> <span class="p">{</span>
-</span><span id="__span-13-18"><a id="__codelineno-13-18" name="__codelineno-13-18" href="#__codelineno-13-18"></a>        <span class="s2">&quot;date_joined&quot;</span><span class="p">:</span> <span class="n">arrow</span><span class="o">.</span><span class="n">utcnow</span><span class="p">()</span><span class="o">.</span><span class="n">shift</span><span class="p">(</span><span class="n">days</span><span class="o">=-</span><span class="mi">1</span><span class="p">)</span><span class="o">.</span><span class="n">datetime</span><span class="p">,</span>
+</span><span id="__span-13-18"><a id="__codelineno-13-18" name="__codelineno-13-18" href="#__codelineno-13-18"></a>        <span class="s2">"date_joined"</span><span class="p">:</span> <span class="n">arrow</span><span class="o">.</span><span class="n">utcnow</span><span class="p">()</span><span class="o">.</span><span class="n">shift</span><span class="p">(</span><span class="n">days</span><span class="o">=-</span><span class="mi">1</span><span class="p">)</span><span class="o">.</span><span class="n">datetime</span><span class="p">,</span>
 </span><span id="__span-13-19"><a id="__codelineno-13-19" name="__codelineno-13-19" href="#__codelineno-13-19"></a>    <span class="p">}</span>
 </span></code></pre></div>
 <h4 id="full-control-with-github_sso_pre_create_user_return_full_args">Full control with GITHUB_SSO_PRE_CREATE_USER_RETURN_FULL_ARGS<a class="headerlink" href="#full-control-with-github_sso_pre_create_user_return_full_args" title="Permanent link">&para;</a></h4>
@@ -1222,12 +1222,12 @@ always passed to <code>User.objects.get_or_create()</code> with the values from 
 passed as <strong>all kwargs</strong> to <code>User.objects.get_or_create()</code> instead of only the <code>defaults</code> argument. This gives
 you full control over the lookup and creation arguments.</p>
 <p>For example, you can query by a different field:</p>
-<div class="language-python highlight"><pre><span></span><code><span id="__span-14-1"><a id="__codelineno-14-1" name="__codelineno-14-1" href="#__codelineno-14-1"></a><span class="k">def</span> <span class="nf">pre_create_callback</span><span class="p">(</span><span class="n">github_user</span><span class="p">,</span> <span class="n">request</span><span class="p">):</span>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-14-1"><a id="__codelineno-14-1" name="__codelineno-14-1" href="#__codelineno-14-1"></a><span class="k">def</span><span class="w"> </span><span class="nf">pre_create_callback</span><span class="p">(</span><span class="n">github_user</span><span class="p">,</span> <span class="n">request</span><span class="p">):</span>
 </span><span id="__span-14-2"><a id="__codelineno-14-2" name="__codelineno-14-2" href="#__codelineno-14-2"></a>    <span class="k">return</span> <span class="p">{</span>
-</span><span id="__span-14-3"><a id="__codelineno-14-3" name="__codelineno-14-3" href="#__codelineno-14-3"></a>        <span class="s2">&quot;email__iexact&quot;</span><span class="p">:</span> <span class="n">github_user</span><span class="o">.</span><span class="n">email</span><span class="p">,</span>
-</span><span id="__span-14-4"><a id="__codelineno-14-4" name="__codelineno-14-4" href="#__codelineno-14-4"></a>        <span class="s2">&quot;defaults&quot;</span><span class="p">:</span> <span class="p">{</span>
-</span><span id="__span-14-5"><a id="__codelineno-14-5" name="__codelineno-14-5" href="#__codelineno-14-5"></a>            <span class="s2">&quot;username&quot;</span><span class="p">:</span> <span class="n">github_user</span><span class="o">.</span><span class="n">login</span><span class="p">,</span>
-</span><span id="__span-14-6"><a id="__codelineno-14-6" name="__codelineno-14-6" href="#__codelineno-14-6"></a>            <span class="s2">&quot;is_active&quot;</span><span class="p">:</span> <span class="kc">True</span><span class="p">,</span>
+</span><span id="__span-14-3"><a id="__codelineno-14-3" name="__codelineno-14-3" href="#__codelineno-14-3"></a>        <span class="s2">"email__iexact"</span><span class="p">:</span> <span class="n">github_user</span><span class="o">.</span><span class="n">email</span><span class="p">,</span>
+</span><span id="__span-14-4"><a id="__codelineno-14-4" name="__codelineno-14-4" href="#__codelineno-14-4"></a>        <span class="s2">"defaults"</span><span class="p">:</span> <span class="p">{</span>
+</span><span id="__span-14-5"><a id="__codelineno-14-5" name="__codelineno-14-5" href="#__codelineno-14-5"></a>            <span class="s2">"username"</span><span class="p">:</span> <span class="n">github_user</span><span class="o">.</span><span class="n">login</span><span class="p">,</span>
+</span><span id="__span-14-6"><a id="__codelineno-14-6" name="__codelineno-14-6" href="#__codelineno-14-6"></a>            <span class="s2">"is_active"</span><span class="p">:</span> <span class="kc">True</span><span class="p">,</span>
 </span><span id="__span-14-7"><a id="__codelineno-14-7" name="__codelineno-14-7" href="#__codelineno-14-7"></a>        <span class="p">},</span>
 </span><span id="__span-14-8"><a id="__codelineno-14-8" name="__codelineno-14-8" href="#__codelineno-14-8"></a>    <span class="p">}</span>
 </span></code></pre></div>
@@ -1242,12 +1242,12 @@ but <em>before</em> the user is logged in, you can set the
 <code>GITHUB_SSO_PRE_LOGIN_CALLBACK</code> setting to import a custom function that will be called before the user is logged in.
 This function will receive two arguments: the <code>user</code> and <code>request</code> objects.</p>
 <div class="language-python highlight"><pre><span></span><code><span id="__span-15-1"><a id="__codelineno-15-1" name="__codelineno-15-1" href="#__codelineno-15-1"></a><span class="c1"># myapp/hooks.py</span>
-</span><span id="__span-15-2"><a id="__codelineno-15-2" name="__codelineno-15-2" href="#__codelineno-15-2"></a><span class="k">def</span> <span class="nf">pre_login_user</span><span class="p">(</span><span class="n">user</span><span class="p">,</span> <span class="n">request</span><span class="p">):</span>
+</span><span id="__span-15-2"><a id="__codelineno-15-2" name="__codelineno-15-2" href="#__codelineno-15-2"></a><span class="k">def</span><span class="w"> </span><span class="nf">pre_login_user</span><span class="p">(</span><span class="n">user</span><span class="p">,</span> <span class="n">request</span><span class="p">):</span>
 </span><span id="__span-15-3"><a id="__codelineno-15-3" name="__codelineno-15-3" href="#__codelineno-15-3"></a>    <span class="c1"># Do something with the user</span>
 </span><span id="__span-15-4"><a id="__codelineno-15-4" name="__codelineno-15-4" href="#__codelineno-15-4"></a>    <span class="k">pass</span>
 </span><span id="__span-15-5"><a id="__codelineno-15-5" name="__codelineno-15-5" href="#__codelineno-15-5"></a>
 </span><span id="__span-15-6"><a id="__codelineno-15-6" name="__codelineno-15-6" href="#__codelineno-15-6"></a><span class="c1"># settings.py</span>
-</span><span id="__span-15-7"><a id="__codelineno-15-7" name="__codelineno-15-7" href="#__codelineno-15-7"></a><span class="n">GITHUB_SSO_PRE_LOGIN_CALLBACK</span> <span class="o">=</span> <span class="s2">&quot;myapp.hooks.pre_login_user&quot;</span>
+</span><span id="__span-15-7"><a id="__codelineno-15-7" name="__codelineno-15-7" href="#__codelineno-15-7"></a><span class="n">GITHUB_SSO_PRE_LOGIN_CALLBACK</span> <span class="o">=</span> <span class="s2">"myapp.hooks.pre_login_user"</span>
 </span></code></pre></div>
 <p>Please remember this function will be invoked only if a user exists, and if it is active.
 In other words, if the user is eligible for login.</p>
@@ -1371,15 +1371,15 @@ So, please, be careful with these options.</p>
           </form>
         </aside>
       </div>
-      <script>var consent=__md_get("__consent");if(consent)for(var input of document.forms.consent.elements)input.name&&(input.checked=consent[input.name]||!1);else"file:"!==location.protocol&&setTimeout((function(){document.querySelector("[data-md-component=consent]").hidden=!1}),250);var form=document.forms.consent;for(var action of["submit","reset"])form.addEventListener(action,(function(e){if(e.preventDefault(),"reset"===e.type)for(var n of document.forms.consent.elements)n.name&&(n.checked=!1);__md_set("__consent",Object.fromEntries(Array.from(new FormData(form).keys()).map((function(e){return[e,!0]})))),location.hash="",location.reload()}))</script>
+      <script>var consent=__md_get("__consent");if(consent)for(var input of document.forms.consent.elements)input.name&&(input.checked=consent[input.name]||!1);else"file:"!==location.protocol&&setTimeout(function(){document.querySelector("[data-md-component=consent]").hidden=!1},250);var form=document.forms.consent;for(var action of["submit","reset"])form.addEventListener(action,function(e){if(e.preventDefault(),"reset"===e.type)for(var n of document.forms.consent.elements)n.name&&(n.checked=!1);__md_set("__consent",Object.fromEntries(Array.from(new FormData(form).keys()).map(function(e){return[e,!0]}))),location.hash="",location.reload()})</script>
     
     
       
       
-      <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": [], "search": "../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+      <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": [], "search": "../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
     
     
-      <script src="../assets/javascripts/bundle.79ae519e.min.js"></script>
+      <script src="../assets/javascripts/bundle.a5f9d56c.min.js"></script>
       
     
   </body>
