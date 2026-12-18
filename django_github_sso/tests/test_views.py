@@ -132,6 +132,36 @@ def test_invalid_email(
     )
 
 
+@pytest.mark.parametrize(
+    "email, verified",
+    [
+        ("outsider@gmail.com", True),
+        ("peter@dailybugle.info", False),
+        ("peter@notdailybugle.info", True),
+        ("peter@dailybugle.info.evil.com", True),
+    ],
+)
+def test_unauthorized_email_is_rejected(
+    email, verified, client_with_session, settings, callback_url, email_data_mock
+):
+    # Arrange
+    settings.GITHUB_SSO_ALLOWABLE_DOMAINS = ["dailybugle.info"]
+    settings.GITHUB_SSO_CHECK_ONLY_PRIMARY_EMAIL = True
+    email_data_mock.email = email
+    email_data_mock.verified = verified
+
+    # Act
+    response = client_with_session.get(callback_url)
+
+    # Assert
+    assert response.status_code == 302
+    assert User.objects.count() == 0
+    assert response.wsgi_request.user.is_authenticated is False
+    assert f"Email address not allowed: {email}. Please contact your administrator." in [
+        m.message for m in get_messages(response.wsgi_request)
+    ]
+
+
 def test_inactive_user(
     client_with_session, callback_url, github_mock, auth_user_mock, email_data_mock
 ):

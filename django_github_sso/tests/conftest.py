@@ -78,6 +78,7 @@ def email_data_mock():
     email_data_mock = MagicMock(EmailData)
     email_data_mock.primary = True
     email_data_mock.email = "peter@dailybugle.info"
+    email_data_mock.verified = True
     return email_data_mock
 
 

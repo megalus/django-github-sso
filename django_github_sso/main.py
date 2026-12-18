@@ -204,21 +204,31 @@ class UserHelper:
             return False, message
 
         allowable_domains = auth.get_sso_value("allowable_domains")
-        valid_domain = not allowable_domains or allowable_domains == ["*"]
-        for email_domain in allowable_domains:
-            check_only_primary_email = auth.get_sso_value("check_only_primary_email")
-            if check_only_primary_email:
-                if email_domain in self.user_email.email:
-                    valid_domain = True
-                    break
-            else:
-                for email in user_email_info:
-                    if email.email in email_domain and email.verified:
-                        valid_domain = True
-                        self.user_email = email
-                        break
+        normalized_domains = {domain.strip().lower() for domain in allowable_domains}
+        allow_any_domain = not normalized_domains or "*" in normalized_domains
+        check_only_primary_email = auth.get_sso_value("check_only_primary_email")
 
-        if not valid_domain:
+        def has_allowed_domain(email: str) -> bool:
+            if allow_any_domain:
+                return True
+            email_domain = email.rsplit("@", 1)[-1].strip().lower()
+            return email_domain in normalized_domains
+
+        if check_only_primary_email:
+            allowed_email = (
+                self.user_email if has_allowed_domain(self.user_email.email) else None
+            )
+        else:
+            allowed_email = next(
+                (
+                    email
+                    for email in user_email_info
+                    if email.verified and has_allowed_domain(email.email)
+                ),
+                None,
+            )
+
+        if allowed_email is None:
             message = (
                 f"No email found in allowable domains "
                 f"(Primary Email: {self.user_email.email})."
@@ -226,9 +236,12 @@ class UserHelper:
             logger.warning(message)
             return False, message
 
+        self.user_email = allowed_email
+
         if not self.user_email.verified:
             message = f"Email {self.user_email.email} is not verified."
             logger.warning(message)
+            return False, message
 
         return True, message
 

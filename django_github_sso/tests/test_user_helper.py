@@ -38,6 +38,114 @@ def test_email_is_valid(
     assert helper.email_is_valid()[0] == expected_result
 
 
+@pytest.mark.parametrize(
+    "email, allowable_domains, verified, expected_result",
+    [
+        # A verified outsider must not bypass the allowable domains check.
+        ("outsider@gmail.com", ["corp.example"], True, False),
+        # Unverified emails must be rejected even inside an allowable domain.
+        ("peter@corp.example", ["corp.example"], False, False),
+        # Unverified emails outside allowable domains must be rejected.
+        ("outsider@gmail.com", ["corp.example"], False, False),
+        # Exact domain match is accepted.
+        ("peter@corp.example", ["corp.example"], True, True),
+        # Domain matching must be case-insensitive.
+        ("peter@CORP.EXAMPLE", ["corp.example"], True, True),
+        # Look-alike domains must not match by substring.
+        ("peter@notcorp.example", ["corp.example"], True, False),
+        ("peter@corp.example.evil.com", ["corp.example"], True, False),
+        # Wildcard allows any domain but still requires a verified email.
+        ("outsider@gmail.com", ["*"], True, True),
+        ("outsider@gmail.com", ["*"], False, False),
+        # Empty list allows any domain but still requires a verified email.
+        ("outsider@gmail.com", [], True, True),
+        ("outsider@gmail.com", [], False, False),
+    ],
+)
+def test_email_is_valid_enforces_domains_and_verification(
+    email,
+    allowable_domains,
+    verified,
+    expected_result,
+    github_mock,
+    auth_user_mock,
+    email_data_mock,
+    callback_request,
+    settings,
+):
+    # Arrange
+    settings.GITHUB_SSO_ALLOWABLE_DOMAINS = allowable_domains
+    settings.GITHUB_SSO_CHECK_ONLY_PRIMARY_EMAIL = True
+    email_data_mock.email = email
+    email_data_mock.verified = verified
+    helper = UserHelper(github_mock, auth_user_mock, callback_request)
+
+    # Act
+    result, _ = helper.email_is_valid()
+
+    # Assert
+    assert result is expected_result
+
+
+def test_email_is_valid_accepts_verified_secondary_email(
+    github_mock,
+    auth_user_mock,
+    email_data_mock,
+    callback_request,
+    settings,
+):
+    # Arrange
+    settings.GITHUB_SSO_ALLOWABLE_DOMAINS = ["corp.example"]
+    settings.GITHUB_SSO_CHECK_ONLY_PRIMARY_EMAIL = False
+    secondary_email = deepcopy(email_data_mock)
+    secondary_email.primary = False
+    secondary_email.email = "peter@corp.example"
+    secondary_email.verified = True
+    auth_user_mock.get_emails.return_value = [email_data_mock, secondary_email]
+    helper = UserHelper(github_mock, auth_user_mock, callback_request)
+
+    # Act
+    result, _ = helper.email_is_valid()
+
+    # Assert
+    assert result is True
+    assert helper.user_email.email == "peter@corp.example"
+
+
+@pytest.mark.parametrize(
+    "email, verified",
+    [
+        ("peter@notcorp.example", True),
+        ("peter@corp.example", False),
+        ("outsider@gmail.com", True),
+    ],
+)
+def test_email_is_valid_rejects_invalid_secondary_emails(
+    email,
+    verified,
+    github_mock,
+    auth_user_mock,
+    email_data_mock,
+    callback_request,
+    settings,
+):
+    # Arrange
+    settings.GITHUB_SSO_ALLOWABLE_DOMAINS = ["corp.example"]
+    settings.GITHUB_SSO_CHECK_ONLY_PRIMARY_EMAIL = False
+    secondary_email = deepcopy(email_data_mock)
+    secondary_email.primary = False
+    secondary_email.email = email
+    secondary_email.verified = verified
+    auth_user_mock.get_emails.return_value = [email_data_mock, secondary_email]
+    helper = UserHelper(github_mock, auth_user_mock, callback_request)
+
+    # Act
+    result, _ = helper.email_is_valid()
+
+    # Assert
+    assert result is False
+
+
 @pytest.mark.parametrize("auto_create_super_user", [True, False])
 def test_get_or_create_user(
     auto_create_super_user, callback_request, settings, github_mock, auth_user_mock
